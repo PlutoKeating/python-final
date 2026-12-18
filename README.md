@@ -70,7 +70,7 @@ npm run preview   # 预览生产构建
 - `src/content.js`：`### 例 1` → 主练、其余 → 加练；`### 01`–`### 10` 自测切题；引用块小问硬换行。
 - `src/components/Markdown.jsx`：react-markdown + GFM + raw HTML；`markdownPreprocess.js` 给英文术语加 `[[key|text]]` 标注并处理 `==强调==`，跳过代码、行内代码和 HTML 标签。
 - `src/components/CodeBlock.jsx` + `pythonHighlight.js`：` ```python ` 代码块的轻量关键字/字符串/注释/数字高亮；不执行用户代码。
-- `src/terms.js` / `src/glossary.js`：约 170 条英文术语，点击虚线词弹出原词、中文名与一句解释；`glossary.words` 用于标题里的术语。
+- `src/terms.js` / `src/glossary.js`：185 条英文术语，点击虚线词弹出原词、中文名与一句解释；`glossary.words` 用于标题里的术语。
 - `src/styles.css` + `src/fonts/`：Causally 设计令牌（暖白底、单一深色操作色、浅色模式）与随站打包字体（Atkinson Hyperlegible Next、Host Grotesk、Geist、Noto Sans SC，OFL）。
 - `tests/`：manifest、Markdown 预处理/渲染、术语、存储、内容结构、完整性、Python 输出片段；`tests/snippets/*.json` 记录可执行的代码与逐字 stdout。
 

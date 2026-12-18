@@ -1,0 +1,77 @@
+[
+  {
+    "id": "i2-ex1",
+    "code": "import os, tempfile\nos.chdir(tempfile.mkdtemp())\nfile = open('output.txt', 'w')\nfile.write(\"Python\\n\")\nfile.write(\"Java\\n\")\nfile.write(\"C++\\n\")\nfile.close()\nfile = open('output.txt', 'a')\nfile.write(\"JavaScript\")\nfile.close()\nfile = open('output.txt')\nprint(file.read())\nfile.close()\n",
+    "stdout": "Python\nJava\nC++\nJavaScript\n"
+  },
+  {
+    "id": "i2-ex2",
+    "code": "import os, tempfile\nos.chdir(tempfile.mkdtemp())\nwith open('In.txt', 'w') as fh:\n    fh.write('Python is an interpreted language.\\nIt is known for its simplicity.\\nMany programmers love Python.\\n')\ndef count_lines(filename):\n    file = open(filename, 'r')\n    lines = file.readlines()\n    file.close()\n    print(\"The file has\", len(lines), \"lines\")\ncount_lines('In.txt')\n",
+    "stdout": "The file has 3 lines\n"
+  },
+  {
+    "id": "i2-ex3",
+    "code": "import os, tempfile\nos.chdir(tempfile.mkdtemp())\nwith open('colors.txt', 'w') as fh:\n    fh.write('Amber\\nBlue\\nCyan\\nGold\\n')\nfile = open('colors.txt', 'r')\nlines = file.readlines()\nfile.close()\nfor i in range(len(lines)):\n    if i % 2 == 1:\n        print(lines[i], end='')\n",
+    "stdout": "Blue\nGold\n"
+  },
+  {
+    "id": "i2-read-basic",
+    "code": "import os, tempfile\nos.chdir(tempfile.mkdtemp())\nf = open(\"a.txt\", \"w\")\nf.write(\"Hello\")\nf.close()\nf = open(\"a.txt\")\nprint(f.read())\nf.close()\n",
+    "stdout": "Hello\n"
+  },
+  {
+    "id": "i2-readlines-len",
+    "code": "import os, tempfile\nos.chdir(tempfile.mkdtemp())\nf = open(\"b.txt\", \"w\")\nf.write(\"x\\ny\\nz\\n\")\nf.close()\nf = open(\"b.txt\")\nlines = f.readlines()\nprint(len(lines))\nf.close()\n",
+    "stdout": "3\n"
+  },
+  {
+    "id": "i2-readline-repr",
+    "code": "import os, tempfile\nos.chdir(tempfile.mkdtemp())\nf = open(\"c.txt\", \"w\")\nf.write(\"one\\ntwo\\n\")\nf.close()\nf = open(\"c.txt\")\nprint(repr(f.readline()))\nprint(repr(f.readline()))\nf.close()\n",
+    "stdout": "'one\\n'\n'two\\n'\n"
+  },
+  {
+    "id": "i2-append",
+    "code": "import os, tempfile\nos.chdir(tempfile.mkdtemp())\nf = open(\"d.txt\", \"w\")\nf.write(\"sun\")\nf.close()\nf = open(\"d.txt\", \"a\")\nf.write(\"\\nmoon\")\nf.close()\nf = open(\"d.txt\")\nprint(f.read())\nf.close()\n",
+    "stdout": "sun\nmoon\n"
+  },
+  {
+    "id": "i2-tell",
+    "code": "import os, tempfile\nos.chdir(tempfile.mkdtemp())\nf = open(\"e.txt\", \"w\")\nf.write(\"abcde\")\nf.close()\nf = open(\"e.txt\")\nf.read(2)\nprint(f.tell())\nf.close()\n",
+    "stdout": "2\n"
+  },
+  {
+    "id": "i2-seek",
+    "code": "import os, tempfile\nos.chdir(tempfile.mkdtemp())\nf = open(\"g.txt\", \"w\")\nf.write(\"12345\")\nf.close()\nf = open(\"g.txt\")\nf.read(3)\nf.seek(0)\nprint(f.read(3))\nf.close()\n",
+    "stdout": "123\n"
+  },
+  {
+    "id": "i2-writelines",
+    "code": "import os, tempfile\nos.chdir(tempfile.mkdtemp())\nf = open(\"h.txt\", \"w\")\nf.writelines([\"a\\n\", \"b\\n\"])\nf.close()\nf = open(\"h.txt\")\nprint(f.read(), end=\"\")\nf.close()\n",
+    "stdout": "a\nb\n"
+  },
+  {
+    "id": "i2-truncate",
+    "code": "import os, tempfile\nos.chdir(tempfile.mkdtemp())\nf = open(\"i.txt\", \"w\")\nf.write(\"test\")\nf.close()\nf = open(\"i.txt\", \"w\")\nf.write(\"new\")\nf.close()\nf = open(\"i.txt\")\nprint(f.read())\nf.close()\n",
+    "stdout": "new\n"
+  },
+  {
+    "id": "i2-readn",
+    "code": "import os, tempfile\nos.chdir(tempfile.mkdtemp())\nf = open(\"j.txt\", \"w\")\nf.write(\"line1\\nline2\")\nf.close()\nf = open(\"j.txt\")\nprint(f.read(4))\nf.close()\n",
+    "stdout": "line\n"
+  },
+  {
+    "id": "i2-tell-fresh",
+    "code": "import os, tempfile\nos.chdir(tempfile.mkdtemp())\nf = open(\"k.txt\", \"w\")\nf.write(\"ab\")\nf.close()\nf = open(\"k.txt\")\nprint(f.tell())\nf.close()\n",
+    "stdout": "0\n"
+  },
+  {
+    "id": "i2-write-return",
+    "code": "import os, tempfile\nos.chdir(tempfile.mkdtemp())\nf = open(\"m.txt\", \"w\")\nprint(f.write(\"Hello\"))\nf.close()\n",
+    "stdout": "5\n"
+  },
+  {
+    "id": "i2-with",
+    "code": "import os, tempfile\nos.chdir(tempfile.mkdtemp())\nwith open(\"n.txt\", \"w\") as f:\n    f.write(\"ok\")\nwith open(\"n.txt\") as f:\n    print(f.read())\n",
+    "stdout": "ok\n"
+  }
+]

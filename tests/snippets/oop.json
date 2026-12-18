@@ -1,0 +1,107 @@
+[
+  {
+    "id": "o1-ex1",
+    "code": "class Website:\n    def __init__(self, url, founding_year, free_to_use):\n        self.url = url\n        self.founding_year = founding_year\n        self.free_to_use = free_to_use\n\n    def info(self):\n        print(\"URL:\", self.url)\n        print(\"Founding year:\", self.founding_year)\n        print(\"Free to use:\", self.free_to_use)\n\ngithub = Website('https://github.com/', 2008, True)\ngithub.info()\n",
+    "stdout": "URL: https://github.com/\nFounding year: 2008\nFree to use: True\n"
+  },
+  {
+    "id": "o1-ex2",
+    "code": "class MyProgram:\n    def __init__(self):\n        print(\"Hello World!\\n\")\n        print(\"I am in __init__ function\")\n\nprogram = MyProgram()\n",
+    "stdout": "Hello World!\n\nI am in __init__ function\n"
+  },
+  {
+    "id": "o1-ex3",
+    "code": "class Counter:\n    def __init__(self):\n        self.n = 0\n    def add(self):\n        self.n += 1\n\nc = Counter()\nc.add()\nc.add()\nprint(c.n)\n",
+    "stdout": "2\n"
+  },
+  {
+    "id": "o1-name",
+    "code": "class Dog:\n    def __init__(self, name):\n        self.name = name\nd = Dog(\"Max\")\nprint(d.name)\n",
+    "stdout": "Max\n"
+  },
+  {
+    "id": "o1-greet",
+    "code": "class Person:\n    def __init__(self, name):\n        self.name = name\n    def greet(self):\n        return \"Hi \" + self.name\np = Person(\"Ann\")\nprint(p.greet())\n",
+    "stdout": "Hi Ann\n"
+  },
+  {
+    "id": "o1-book",
+    "code": "class Book:\n    def __init__(self, title, price):\n        self.title = title\n        self.price = price\nb = Book(\"Python\", 30)\nprint(b.title, b.price)\n",
+    "stdout": "Python 30\n"
+  },
+  {
+    "id": "o1-circle",
+    "code": "class Circle:\n    pi = 3.14\n    def __init__(self, r):\n        self.r = r\n    def area(self):\n        return Circle.pi * self.r ** 2\nc = Circle(2)\nprint(c.area())\n",
+    "stdout": "12.56\n"
+  },
+  {
+    "id": "o2-ex2",
+    "code": "class Ticket:\n    total = 0\n    def __init__(self, price):\n        self.price = price\n        Ticket.total = Ticket.total + 1\n    def show(self):\n        return self.price, Ticket.total\n\nt1 = Ticket(30)\nt2 = Ticket(40)\nprint(t1.show())\nprint(Ticket.total)\n",
+    "stdout": "(30, 2)\n2\n"
+  },
+  {
+    "id": "o2-shadow",
+    "code": "class A:\n    value = 10\na1 = A()\na2 = A()\na1.value = 20\nprint(a1.value, a2.value)\n",
+    "stdout": "20 10\n"
+  },
+  {
+    "id": "o2-classmod",
+    "code": "class P:\n    x = 1\np = P()\np.x = 5\nprint(P.x, p.x)\n",
+    "stdout": "1 5\n"
+  },
+  {
+    "id": "o2-count",
+    "code": "class Counter:\n    total = 0\n    def __init__(self):\n        Counter.total += 2\nCounter()\nCounter()\nprint(Counter.total)\n",
+    "stdout": "4\n"
+  },
+  {
+    "id": "o2-school",
+    "code": "class Student:\n    school = \"SCUT\"\n    def __init__(self, name):\n        self.name = name\ns = Student(\"Ann\")\nprint(s.school, s.name)\n",
+    "stdout": "SCUT Ann\n"
+  },
+  {
+    "id": "o2-dogs",
+    "code": "class Dog:\n    def __init__(self, name):\n        self.name = name\nd1 = Dog(\"Max\")\nd2 = Dog(\"Tom\")\nd1.name = \"Jim\"\nprint(d1.name, d2.name)\n",
+    "stdout": "Jim Tom\n"
+  },
+  {
+    "id": "o3-ex1",
+    "code": "class Shape:\n    def __init__(self, name):\n        self.name = name\n    def display_info(self):\n        print(\"I am a\", self.name)\n\nclass Square(Shape):\n    def __init__(self, name, side_length):\n        super().__init__(name)\n        self.side_length = side_length\n    def display_info(self):\n        super().display_info()\n        print(\"My side length is\", self.side_length)\n\nsquare = Square(\"Square\", 7)\nsquare.display_info()\n",
+    "stdout": "I am a Square\nMy side length is 7\n"
+  },
+  {
+    "id": "o3-ex2",
+    "code": "class Animal:\n    def __init__(self, species):\n        self.species = species\n    def make_sound(self):\n        return \"Some generic sound\"\n\nclass Dog(Animal):\n    def make_sound(self):\n        return \"Woof!\"\n\nclass Cat(Animal):\n    def make_sound(self):\n        return \"Meow!\"\n\nanimals = [Dog(\"Canine\"), Cat(\"Feline\")]\nfor animal in animals:\n    print(animal.make_sound())\n",
+    "stdout": "Woof!\nMeow!\n"
+  },
+  {
+    "id": "o3-ex3",
+    "code": "class BankAccount:\n    def __init__(self, account_number, balance, interest_rate):\n        self.account_number = account_number\n        self.balance = balance\n        self.interest_rate = interest_rate\n\n    def deposit(self, amount):\n        self.balance += amount\n\n    def withdraw(self, amount):\n        if amount <= self.balance:\n            self.balance -= amount\n\nclass SavingsAccount(BankAccount):\n    def get_interest(self):\n        return self.balance * self.interest_rate\n\naccount = SavingsAccount(1001, 1000, 0.05)\nprint(\"The balance is\", account.balance)\naccount.deposit(500)\nprint(\"The balance is\", account.balance)\naccount.withdraw(1400)\nprint(\"The balance is\", account.balance)\nprint(f\"The interest is {account.get_interest():.2f}\")\n",
+    "stdout": "The balance is 1000\nThe balance is 1500\nThe balance is 100\nThe interest is 5.00\n"
+  },
+  {
+    "id": "o3-override",
+    "code": "class A:\n    def hello(self):\n        return \"A\"\nclass B(A):\n    def hello(self):\n        return \"B\"\nprint(B().hello())\n",
+    "stdout": "B\n"
+  },
+  {
+    "id": "o3-super",
+    "code": "class A:\n    def hello(self):\n        return \"A\"\nclass B(A):\n    def hello(self):\n        return super().hello() + \"B\"\nprint(B().hello())\n",
+    "stdout": "AB\n"
+  },
+  {
+    "id": "o3-parrot",
+    "code": "class Bird:\n    def __init__(self, name):\n        self.name = name\nclass Parrot(Bird):\n    def __init__(self, name, words):\n        super().__init__(name)\n        self.words = words\np = Parrot(\"Kiwi\", 5)\nprint(p.name, p.words)\n",
+    "stdout": "Kiwi 5\n"
+  },
+  {
+    "id": "o3-wallet",
+    "code": "class Wallet:\n    def __init__(self):\n        self.money = 0\n    def add(self, n):\n        self.money += n\nw = Wallet()\nw.add(10)\nw.add(5)\nprint(w.money)\n",
+    "stdout": "15\n"
+  },
+  {
+    "id": "o3-temp",
+    "code": "class Temp:\n    def __init__(self, c):\n        self.c = c\n    def f(self):\n        return self.c * 9 / 5 + 32\nprint(Temp(100).f())\n",
+    "stdout": "212.0\n"
+  }
+]

@@ -1,0 +1,143 @@
+[
+  {
+    "id": "d1-ex1",
+    "code": "s = \"2507250825\"\nprint(s.split(\"25\"))\n",
+    "stdout": "['', '07', '08', '']\n"
+  },
+  {
+    "id": "d1-ex2",
+    "code": "text = 'Welcome, Python!'\nprint(text.split())\n",
+    "stdout": "['Welcome,', 'Python!']\n"
+  },
+  {
+    "id": "d1-ex3",
+    "code": "last_name = input()\nfirst_name = input()\nfull_name = last_name + first_name\nprint(last_name)\nprint(first_name)\nprint(full_name)\nprint(len(full_name))\n",
+    "stdout": "Li\nMing\nLiMing\n6\n",
+    "stdin": "Li\nMing\n"
+  },
+  {
+    "id": "d1-slices",
+    "code": "s = \"Python\"\nprint(s[1:4])\nprint(s[:3])\nprint(s[-2:])\nprint(s[::2])\nprint(s[::-1])\n",
+    "stdout": "yth\nPyt\non\nPto\nnohtyP\n"
+  },
+  {
+    "id": "d1-split-join",
+    "code": "print(' Learn Python Today '.split())\nprint('a,b,,c'.split(','))\nprint('a  b'.split())\nprint('-'.join(['a', 'b', 'c']))\nprint(''.join(['x', 'y']))\n",
+    "stdout": "['Learn', 'Python', 'Today']\n['a', 'b', '', 'c']\n['a', 'b']\na-b-c\nxy\n"
+  },
+  {
+    "id": "d1-methods",
+    "code": "s = \"Hello\"\nprint(s.upper(), s.lower(), len(s))\nprint(s.find(\"l\"), s.count(\"l\"), \"123\".isdigit())\nprint(\" hi \".strip(), \"a-b\".replace(\"-\", \"+\"))\nprint(s)\n",
+    "stdout": "HELLO hello 5\n2 2 True\nhi a+b\nHello\n"
+  },
+  {
+    "id": "d1-immutable",
+    "code": "s = \"hi\"\nt = s.upper()\nprint(s, t)\n",
+    "stdout": "hi HI\n"
+  },
+  {
+    "id": "d2-ex1",
+    "code": "numbers = [2, 4, 6, 8, 10, 12, 14, 16, 18]\nprint(numbers[1::3])\n",
+    "stdout": "[4, 10, 16]\n"
+  },
+  {
+    "id": "d2-ex2",
+    "code": "list_1 = [1, 2, 3, 4, 5, 6, 7, 8]\nlist_1.append(10)\nprint(list_1)\nlist_slice = list_1[2:7:2]\nprint(list_slice)\nlist_1.append(list_slice)\nprint(list_1)\n",
+    "stdout": "[1, 2, 3, 4, 5, 6, 7, 8, 10]\n[3, 5, 7]\n[1, 2, 3, 4, 5, 6, 7, 8, 10, [3, 5, 7]]\n"
+  },
+  {
+    "id": "d2-ex3",
+    "code": "a = [6, 10, 14]\nb = a[::]\nprint(b[::-1])\n",
+    "stdout": "[14, 10, 6]\n"
+  },
+  {
+    "id": "d2-tuple",
+    "code": "tuple_1 = (10, 20, 30, 40)\nprint(tuple_1[1])\nprint(tuple_1[::2])\nprint(tuple_1[-3:])\n",
+    "stdout": "20\n(10, 30)\n(20, 30, 40)\n"
+  },
+  {
+    "id": "d2-append-extend",
+    "code": "a = [1, 2]\na.append([3, 4])\nprint(a)\nb = [1, 2]\nb.extend([3, 4])\nprint(b)\n",
+    "stdout": "[1, 2, [3, 4]]\n[1, 2, 3, 4]\n"
+  },
+  {
+    "id": "d2-sort-sorted",
+    "code": "nums = [3, 1, 2]\nout = sorted(nums)\nprint(nums, out)\nnums.sort()\nprint(nums)\n",
+    "stdout": "[3, 1, 2] [1, 2, 3]\n[1, 2, 3]\n"
+  },
+  {
+    "id": "d2-methods2",
+    "code": "lst = [10, 20, 30]\nprint(lst.pop(), lst)\nlst.insert(0, 5)\nprint(lst)\nlst.remove(20)\nprint(lst)\nprint(lst.index(10), lst.count(10), len(lst), sum(lst), min(lst), max(lst))\n",
+    "stdout": "30 [10, 20]\n[5, 10, 20]\n[5, 10]\n1 1 2 15 5 10\n"
+  },
+  {
+    "id": "d3-ex1",
+    "code": "set_a = {1, 2, 3, 4, 5}\nset_b = {4, 5, 6, 7, 8}\nthe_set = set_a & set_b\nprint(sorted(the_set))\nthe_set.add(9)\nprint(sorted(the_set))\nthe_set.remove(min(the_set))\nprint(sorted(the_set))\nthe_set.clear()\nprint(the_set)\n",
+    "stdout": "[4, 5]\n[4, 5, 9]\n[5, 9]\nset()\n"
+  },
+  {
+    "id": "d3-ex2",
+    "code": "print(sorted(set('computer') - set('course')))\n",
+    "stdout": "['m', 'p', 't']\n"
+  },
+  {
+    "id": "d3-ex3",
+    "code": "record = {'Kai': 82, 'Mia': 91}\nprint(list(record.items()))\nprint(list(record.keys()))\nprint(list(record.values()))\nprint(list(record))\n",
+    "stdout": "[('Kai', 82), ('Mia', 91)]\n['Kai', 'Mia']\n[82, 91]\n['Kai', 'Mia']\n"
+  },
+  {
+    "id": "d3-set-basics",
+    "code": "s = set('balloon')\nprint(sorted(s), len(s))\nprint(type({}))\nprint(set())\nprint(sorted({1, 2, 2, 3}))\n",
+    "stdout": "['a', 'b', 'l', 'n', 'o'] 5\n<class 'dict'>\nset()\n[1, 2, 3]\n"
+  },
+  {
+    "id": "d3-set-ops",
+    "code": "a = {1, 2, 3}\nb = {2, 3, 4}\nprint(sorted(a & b), sorted(a | b), sorted(a - b), sorted(a ^ b))\n",
+    "stdout": "[2, 3] [1, 2, 3, 4] [1] [1, 4]\n"
+  },
+  {
+    "id": "d3-dict-ex2q5",
+    "code": "inventory = {'apples': 10, 'bananas': 5}\ninventory['oranges'] = 8\ndel inventory['bananas']\nprint(inventory.get('apples'))\nprint(len(inventory))\nprint(inventory.get('pears', 0), inventory.get('pears'))\n",
+    "stdout": "10\n2\n0 None\n"
+  },
+  {
+    "id": "d3-dict-loop",
+    "code": "d = {'x': 1, 'y': 2}\nfor k in d:\n    print(k, d[k])\nprint('x' in d, len(d))\n",
+    "stdout": "x 1\ny 2\nTrue 2\n"
+  },
+  {
+    "id": "d4-ex1",
+    "code": "def process_list(items):\n    items.append(16)\n    items = [70, 90]\n\ndata = [4, 8, 12]\nprocess_list(data)\nprint(data)\n",
+    "stdout": "[4, 8, 12, 16]\n"
+  },
+  {
+    "id": "d4-ex2",
+    "code": "a = [3, 7]\nb = [3, 7]\nc = a\nprint(a == b, a is b, a is c)\n",
+    "stdout": "True False True\n"
+  },
+  {
+    "id": "d4-ex3",
+    "code": "a = 10\nb = a\na = 20\nprint(b)\n",
+    "stdout": "10\n"
+  },
+  {
+    "id": "d4-copy",
+    "code": "a = [1, 2]\nb = a[:]\nb.append(3)\nprint(a, b)\nc = list(a)\nprint(c is a)\n",
+    "stdout": "[1, 2] [1, 2, 3]\nFalse\n"
+  },
+  {
+    "id": "d4-alias",
+    "code": "a = [1, 2]\nb = a\nb.append(3)\nprint(a)\n",
+    "stdout": "[1, 2, 3]\n"
+  },
+  {
+    "id": "d4-dict-mutate",
+    "code": "def f(data, num):\n    data['A'] = num\n    data['B'] = 67\n\nd = {'A': 8}\nx = 12\nf(d, x)\nprint(d)\n",
+    "stdout": "{'A': 12, 'B': 67}\n"
+  },
+  {
+    "id": "d4-tuple-eq",
+    "code": "u = (4, 9)\nv = (4, 9)\nprint(u == v)\n",
+    "stdout": "True\n"
+  }
+]

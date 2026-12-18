@@ -1,0 +1,118 @@
+[
+  {
+    "id": "f1-ex1",
+    "code": "def show(x):\n    print(x)\n    return x * 2\n\nprint(show(5))\n",
+    "stdout": "5\n10\n"
+  },
+  {
+    "id": "f1-return-none",
+    "code": "def f():\n    pass\nprint(f())\n",
+    "stdout": "None\n"
+  },
+  {
+    "id": "f1-ex3",
+    "code": "def OddNum(n):\n    odd_numbers = []\n    for number in range(1, n + 1, 2):\n        odd_numbers.append(number)\n    return odd_numbers\n\nn = int(input())\nprint(OddNum(n))\n",
+    "stdout": "[1, 3, 5, 7]\n",
+    "stdin": "7\n"
+  },
+  {
+    "id": "f1-add-tostr",
+    "code": "def add(a, b):\n    return a + b\nprint(add(2, 3) * 2)\n",
+    "stdout": "10\n"
+  },
+  {
+    "id": "f1-branch-return",
+    "code": "def f(x):\n    if x % 2 == 0:\n        return \"even\"\n    return \"odd\"\nprint(f(7))\n",
+    "stdout": "odd\n"
+  },
+  {
+    "id": "f1-return-tuple",
+    "code": "def stats():\n    return 1, 2\nx, y = stats()\nprint(x, y)\n",
+    "stdout": "1 2\n"
+  },
+  {
+    "id": "f2-ex1",
+    "code": "def func_1(a, b):\n    x = a + b\n\ndef func_2(data, num):\n    data['A'] = num\n    data['B'] = 67\n\nd = {'A': 8}\nx = 12\nfunc_1(5, 37)\nfunc_2(d, x)\nprint(d)\n",
+    "stdout": "{'A': 12, 'B': 67}\n"
+  },
+  {
+    "id": "f2-ex3",
+    "code": "def power(base, exp):\n    return base ** exp\n\nprint(power(exp=2, base=3))\nprint(power(3, 2))\n",
+    "stdout": "9\n9\n"
+  },
+  {
+    "id": "f2-kw",
+    "code": "def show(a, b):\n    print(a, b)\nshow(b=1, a=2)\n",
+    "stdout": "2 1\n"
+  },
+  {
+    "id": "f2-default",
+    "code": "def area(w, h=2):\n    return w * h\nprint(area(3), area(3, 4))\n",
+    "stdout": "6 12\n"
+  },
+  {
+    "id": "f3-ex1",
+    "code": "def multiply_by(n):\n    return lambda x: x * n\n\ndouble = multiply_by(2)\ntriple = multiply_by(3)\nprint(double(10))\nprint(triple(10))\n",
+    "stdout": "20\n30\n"
+  },
+  {
+    "id": "f3-ex2",
+    "code": "def fact(n):\n    if n == 1:\n        return 1\n    return n * fact(n - 1)\n\nprint(fact(4))\n",
+    "stdout": "24\n"
+  },
+  {
+    "id": "f3-ex3",
+    "code": "x = 10\ndef f():\n    x = 5\n    print(x)\n\nf()\nprint(x)\n",
+    "stdout": "5\n10\n"
+  },
+  {
+    "id": "f3-total",
+    "code": "def total(n):\n    if n == 0:\n        return 0\n    return n + total(n - 1)\nprint(total(5))\nprint(total(4))\n",
+    "stdout": "15\n10\n"
+  },
+  {
+    "id": "f3-global",
+    "code": "x = 5\ndef change():\n    global x\n    x = 9\nchange()\nprint(x)\n",
+    "stdout": "9\n"
+  },
+  {
+    "id": "f3-lambda",
+    "code": "f = lambda a, b: a * b\nprint(f(3, 4))\nprint((lambda x: x ** 2)(5))\n",
+    "stdout": "12\n25\n"
+  },
+  {
+    "id": "f3-read-global",
+    "code": "x = 10\ndef f():\n    print(x)\nf()\n",
+    "stdout": "10\n"
+  },
+  {
+    "id": "f4-ex1",
+    "code": "import os, sys, tempfile\nd = tempfile.mkdtemp()\nwith open(os.path.join(d, 'myMathFunc.py'), 'w') as f:\n    f.write('def max_of_two(x, y):\\n    return max(x, y)\\nif __name__ == \"__main__\":\\n    print(max_of_two(1, 2))\\n')\nsys.path.insert(0, d)\nimport myMathFunc\nprint(\"Import module successfully!\")\nprint(myMathFunc.max_of_two(5, -5))\n",
+    "stdout": "Import module successfully!\n5\n"
+  },
+  {
+    "id": "f4-ex2",
+    "code": "import os, sys, tempfile\nd = tempfile.mkdtemp()\nwith open(os.path.join(d, 'my_module.py'), 'w') as f:\n    f.write('def greet(name):\\n    print(\"Hello, \" + name + \"!\")\\n')\nsys.path.insert(0, d)\nimport my_module\nnames = \"Mark Carl Tim Phil Jerry\".split()\nfor name in names:\n    my_module.greet(name)\n",
+    "stdout": "Hello, Mark!\nHello, Carl!\nHello, Tim!\nHello, Phil!\nHello, Jerry!\n"
+  },
+  {
+    "id": "f4-ex3",
+    "code": "import os, sys, tempfile\nd = tempfile.mkdtemp()\nwith open(os.path.join(d, 'say.py'), 'w') as f:\n    f.write('def hello(): print(\"hi\")\\n')\nsys.path.insert(0, d)\nimport say\nsay.hello()\n",
+    "stdout": "hi\n"
+  },
+  {
+    "id": "f4-imports",
+    "code": "import math\nprint(math.sqrt(16))\nfrom math import sqrt\nprint(sqrt(9))\nimport math as m\nprint(m.sqrt(25))\n",
+    "stdout": "4.0\n3.0\n5.0\n"
+  },
+  {
+    "id": "f4-mathmore",
+    "code": "from math import ceil, floor\nprint(ceil(3.2), floor(3.8))\nimport math\nprint(int(math.sqrt(50)))\nprint(math.pi > 3)\n",
+    "stdout": "4 3\n7\nTrue\n"
+  },
+  {
+    "id": "f4-pow",
+    "code": "import math as m\nprint(m.pow(2, 3))\n",
+    "stdout": "8.0\n"
+  }
+]

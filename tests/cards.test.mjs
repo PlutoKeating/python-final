@@ -30,7 +30,8 @@ test('card files in cards/ belong to the manifest and complete modules match the
 
 test('every card follows the lesson structure with English prompts, folded answers and sources', () => {
   const allIds = new Set(ALL_CARDS.map((c) => c.id));
-  for (const id of readCardIds()) {
+  // k1 is the closed-book self test: ten ### NN questions instead of 例 blocks (covered by complete.test.mjs).
+  for (const id of readCardIds().filter((cardId) => cardId !== 'k1')) {
     const raw = fs.readFileSync(path.join(CARDS_DIR, `${id}.md`), 'utf8');
     assert.match(raw, /^> \*\*一句话\*\*：/, id);
     assert.equal(raw.includes('****'), false, `${id} contains ****`);

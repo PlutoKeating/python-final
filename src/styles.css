@@ -481,7 +481,7 @@ button { cursor: pointer; }
 .final-article .md details > summary + * { margin-top: 0.9rem; }
 .final-article .md .tbl { overflow-x: auto; }
 .final-article .md table { min-width: 0; }
-.final-article .md th { white-space: normal; }
+.final-article .md th { white-space: nowrap; }
 @media (max-width: 640px) {
   .final-article .md table { font-size: 0.86rem; }
   .final-article .md td, .final-article .md th { padding: 0.45rem 0.6rem; }

@@ -59,9 +59,11 @@ test('short-answer booklet lists 18 items with English prompts and at least five
 });
 
 test('every card keeps sourced examples, valid back links and clean prose', () => {
+  const CONTRAST = /这不是[^。\n]{0,24}，?而是|——而非/;
   for (const card of ALL_CARDS) {
     const raw = read(card.id);
     for (const phrase of BANNED) assert.equal(raw.includes(phrase), false, `${card.id} contains banned phrase ${phrase}`);
+    assert.equal(CONTRAST.test(raw), false, `${card.id} contains a banned contrast frame`);
     for (const [, target] of raw.matchAll(/\]\(#\/([a-z0-9]+)\)/g)) {
       assert.ok(ALL_CARDS.some((c) => c.id === target), `${card.id} links to unknown #/${target}`);
       assert.notEqual(target, card.id, `${card.id} links to itself`);
@@ -76,6 +78,7 @@ test('every card keeps sourced examples, valid back links and clean prose', () =
   if (fs.existsSync(readme)) {
     const text = fs.readFileSync(readme, 'utf8');
     for (const phrase of BANNED) assert.equal(text.includes(phrase), false, `README contains banned phrase ${phrase}`);
+    assert.equal(CONTRAST.test(text), false, 'README contains a banned contrast frame');
   }
 });
 

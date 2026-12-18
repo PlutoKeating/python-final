@@ -46,6 +46,6 @@ export function preprocess(src, patterns = []) {
     const re = new RegExp(`(?<![A-Za-z0-9_\\-\\u0000])(${esc(p)})(?![A-Za-z0-9_\\-])`, 'gi');
     s = s.replace(re, (m) => stash(`<abbr data-term="${p}">${m}</abbr>`));
   }
-  s = s.replace(/==([^=\n]+?)==/g, '<strong class="kw">$1</strong>');
+  s = s.replace(/==([^=\s][^=\n]*?)==/g, '<strong class="kw">$1</strong>');
   return restore(s, keep);
 }

@@ -4,7 +4,7 @@
 
 **Goal:** 在 `python/site/` 建成并上线一个面向 2 小时冲刺的 Python 期末复习站点：22 张考点卡（100 分钟）+ 十题闭卷自测（20 分钟），部署到 `https://python.milanolibrary.plutokeating.beer`。
 
-**Architecture:** 自包含 Vite 单页应用。内容为 `cards/<id>.md`，由 `manifest.js` 排成 8 个模块；`App.jsx` 提供总览、卡片阅读器与自测自评；`Markdown.jsx` 渲染 GFM/HTML，`markdownPreprocess.js` 自动给英文术语加可点击标注，`CodeBlock.jsx` 给 Python 代码上色；样式与字体取自 DiscreteMaths 的 Causally 设计系统并裁到本课程所需。
+**Architecture:** 自包含 Vite 单页应用。内容为 `cards/<id>.md`，由 `manifest.js` 排成 8 个模块；`App.jsx` 提供总览、卡片阅读器与自测自评；`Markdown.jsx` 渲染 GFM/HTML，`markdownPreprocess.js` 自动给英文术语加可点击标注，`CodeBlock.jsx` 给 Python 代码上色；样式与字体取自参考站的 Causally 设计系统并裁到本课程所需。
 
 **Tech Stack:** Vite 6、React 18、Tailwind CSS v4（preflight + 构建入口）、react-markdown 9、remark-gfm 4、rehype-raw 7、Node 24 原生测试、Wrangler 4 / Cloudflare Workers 静态资源 + Workers Builds。
 
@@ -17,7 +17,7 @@
 - 考点证据优先级：Handout question pool > Mock > 答案讲评 > 作业；练习标题必须标来源，格式 `### 例 N · <来源> 改编`，来源以 `Handout`、`Mock`、`Ex1`–`Ex6` 开头。
 - 不引入 spec 未列的依赖；不写后端、账号、统计、外部请求。
 - 所有 ` ```python ` 片段必须通过 `python3` 语法检查；输出预测片段在 `tests/snippets/*.json` 里登记并逐字比对 stdout。
-- 作者署名只用 `PlutoKeating <PlutoKeating@outlook.com>`；不写 agent co-author。
+- 作者署名只用用户本人的 GitHub 账号；不写 agent co-author。
 - 每次提交前 `npm test` 与 `npm run build` 通过；工作区干净。
 - 禁用短语（任何卡片与 README 不得出现）：`底线是`、`深入探讨`、`值得注意的是`、`真正地`、`简而言之`、`这不是`（后面跟`而是`的对比句）。
 
@@ -37,7 +37,7 @@
 - Create: `package.json`, `index.html`, `vite.config.js`, `wrangler.jsonc`, `.gitignore`
 - Create: `src/main.jsx`, `src/App.jsx`（占位，Task 3 替换）, `src/manifest.js`, `src/styles.css`（先只含 tokens + base）, `src/fonts/*`
 - Test: `tests/manifest.test.mjs`
-- Copy fonts: `cp -a ../../../DiscreteMaths/src/fonts ./src/fonts`（只拷字体与 css，不带其它项目路径进站点文件）
+- Copy fonts: 从参考站复制字体与字体样式到 `src/fonts/`（只带字体与 css，保持站内自包含）
 
 **Interfaces:**
 - Produces: `manifest.js` 导出 `MODULES`、`ALL_CARDS`、`minutesOf(cards)`、`STORAGE_KEY = 'python.final.v1'`。
@@ -86,7 +86,7 @@ Expected: FAIL（找不到 `../src/manifest.js`）。
 
 - [ ] **Step 3: 创建骨架与实现**
 
-创建上述文件；`src/manifest.js` 按 Interfaces 完整登记 23 张卡；`App.jsx` 先渲染 `manifest` 的模块列表占位；`styles.css` 先写 `@import "tailwindcss";`、`@import "./fonts/fonts.css";`、`@import "./fonts/noto-sans-sc.css";` 与 Causally `:root` 令牌（从 DiscreteMaths `src/styles.css` 1–100 行复制，含 `--bg/-surface/-text/-cta/-alert/-border/-line/-pastel-*/-ink-*/-font-*/-radius-*`）。`vite.config.js` 用 `@vitejs/plugin-react` 与 `@tailwindcss/vite`，入口 `index.html`。`npm install` 生成 `package-lock.json`。
+创建上述文件；`src/manifest.js` 按 Interfaces 完整登记 23 张卡；`App.jsx` 先渲染 `manifest` 的模块列表占位；`styles.css` 先写 `@import "tailwindcss";`、`@import "./fonts/fonts.css";`、`@import "./fonts/noto-sans-sc.css";` 与 Causally `:root` 令牌（从参考站样式复制 Causally `:root` 令牌，含 `--bg/-surface/-text/-cta/-alert/-border/-line/-pastel-*/-ink-*/-font-*/-radius-*`）。`vite.config.js` 用 `@vitejs/plugin-react` 与 `@tailwindcss/vite`，入口 `index.html`。`npm install` 生成 `package-lock.json`。
 
 - [ ] **Step 4: 运行测试与构建**
 
@@ -112,8 +112,8 @@ Expected: 测试 PASS；`dist/index.html` 生成。
 - `pythonHighlight.js` 导出 `tokenizePython(code: string): Array<{ type: 'kw'|'str'|'com'|'num'|'fn'|'builtin'|'plain', text: string }>`；所有 token 的 `text` 拼接必须等于输入；识别 `False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield` 为 `kw`；`print input len range int float str bool list tuple set dict type sorted sum min max abs open super self` 为 `builtin`；`def`/`class` 后紧跟的名字为 `fn`；`#` 到行尾为 `com`；`'…'`/`"…"`（含前后缀 `r/f/b`）为 `str`；数字为 `num`。
 - `CodeBlock.jsx` 默认导出 `CodeBlock({ code })`，用 `tokenizePython` 渲染 `<pre className="code-block"><code>…</code></pre>`，token 用 `<span className={'tok tok-'+type}>`，不调用 `dangerouslySetInnerHTML`。
 - `Markdown.jsx` 默认导出 `Markdown({ source, glossary })`：`useMemo(() => preprocess(source, glossary?.patterns), …)`；`components`：`table` 包 `.tbl`，`abbr` 取 `data-term` 用 `glossary.lookup` 渲染 `<Term>`，`pre` 检查唯一 `code` 子元素 `className` 为 `language-python` 时渲染 `<CodeBlock code={…}/>`（去掉末尾换行），其余原样；`remarkPlugins: [remarkGfm]`、`rehypePlugins: [rehypeRaw]`。
-- `Term.jsx`：从 DiscreteMaths `src/components/Term.jsx` 复制（同款 props `{ term: { en, zh, def, alias? }, children }`；点击/键盘弹出气泡，Esc 与点外部关闭）。
-- `glossary.js` 导出 `glossary` 与 `glossaryFor(id)`；对象形状同 DiscreteMaths：`{ patterns: string[], lookup(word) -> { en, zh, def, alias? } | undefined, words: RegExp }`（`words` 用于 App 的 `withTerms` 切分标题）。`lookup` 返回的 `en` 是传入的原文写法。
+- `Term.jsx`：沿用参考站的术语气泡交互（同款 props `{ term: { en, zh, def, alias? }, children }`；点击/键盘弹出气泡，Esc 与点外部关闭）。
+- `glossary.js` 导出 `glossary` 与 `glossaryFor(id)`；对象形状同参考站：`{ patterns: string[], lookup(word) -> { en, zh, def, alias? } | undefined, words: RegExp }`（`words` 用于 App 的 `withTerms` 切分标题）。`lookup` 返回的 `en` 是传入的原文写法。
 - `terms.js` 导出若干词组数组，每条 `[names, zh, def]`，`names` 用 `|` 分隔别名。至少覆盖：hardware/software、CPU、RAM、secondary storage、program、Python（interpreted/high-level）、bytecode、PVM/interpreter、IDE、code editor、operator、precedence、floor division、modulo、bitwise、augmented assignment、variable、data type、int/float/str/bool、mutable/immutable、index、slice、string、list、tuple、set、dictionary、element、method、parameter、argument、keyword argument、default value、return、function、scope/local/global、shadowing、lambda、recursion、base case、module、import、namespace、class、object、instance、constructor、`__init__`、self、attribute、class attribute、instance attribute、method、override、inheritance、subclass、parent class、`super()`、polymorphism、statement、expression、condition、branch、loop、iteration、infinite loop、range、break、continue、pass、algorithm、flow chart、pseudocode、file、file path、folder path、extension、absolute path、relative path、working directory、open mode、read/write/append、newline、truncate、close、file position、`tell`/`seek`、`with`、output、input、print、boolean、truthy/falsy、comparison、logical operator、membership、identity。共 ≥80 条，每条中文名与一句直觉解释。
 
 - [ ] **Step 1: 写失败测试**
@@ -134,7 +134,7 @@ Expected: FAIL（模块不存在）。
 
 - [ ] **Step 3: 实现**
 
-按 Interfaces 实现 5 个组件/模块、`terms.js`、`glossary.js` 与 CSS。`styles.css` 从 DiscreteMaths `src/styles.css` 选取：`.md` 规则（约 611–750 行中非 KaTeX 部分）、`.term*`（1067–1110 行）、`.tbl`、通用 `details` 样式，另写 `.code-block`/`.tok-*`：底色 `var(--card-beige)`、1px `var(--line)`、圆角 `var(--radius-note)`、`overflow-x:auto`、等宽 `var(--font-mono)`、字号 `0.9rem`/行高 `1.65`；`tok-kw` `var(--ink-blue)`、`tok-str` `var(--ink-yellow)`、`tok-com` `var(--gray)`、`tok-num` `var(--alert)`、`tok-fn` 加粗 `var(--text)`、`tok-builtin` `var(--ink-blue)`。
+按 Interfaces 实现 5 个组件/模块、`terms.js`、`glossary.js` 与 CSS。`styles.css` 从参考站样式选取：`.md` 规则（约 611–750 行中非 KaTeX 部分）、`.term*`（1067–1110 行）、`.tbl`、通用 `details` 样式，另写 `.code-block`/`.tok-*`：底色 `var(--card-beige)`、1px `var(--line)`、圆角 `var(--radius-note)`、`overflow-x:auto`、等宽 `var(--font-mono)`、字号 `0.9rem`/行高 `1.65`；`tok-kw` `var(--ink-blue)`、`tok-str` `var(--ink-yellow)`、`tok-com` `var(--gray)`、`tok-num` `var(--alert)`、`tok-fn` 加粗 `var(--text)`、`tok-builtin` `var(--ink-blue)`。
 
 - [ ] **Step 4: 运行测试与构建**
 
@@ -151,7 +151,7 @@ Expected: PASS；构建成功。
 
 **Files:**
 - Create: `src/storage.js`, `src/content.js`
-- Modify: `src/App.jsx`, `src/main.jsx`, `src/styles.css`（复制 DiscreteMaths `final-*` 样式约 1341–1580 行并按需删去 graph/anim/katex 专属规则；新增 `.final-goal`、`.final-exam-facts`）
+- Modify: `src/App.jsx`, `src/main.jsx`, `src/styles.css`（沿用参考站 `final-*` 样式并按需删去 graph/anim/katex 专属规则；新增 `.final-goal`、`.final-exam-facts`）
 - Test: `tests/storage.test.mjs`, `tests/content.test.mjs`
 
 **Interfaces:**
@@ -159,7 +159,7 @@ Expected: PASS；构建成功。
 - `content.js` 导出：
   - `labelExamples(md: string): string`：把 `### 例 1 · ` 换成 `### 主练 · `，其余 `### 例 N · ` 换成 `### 加练 N-1 · `。
   - `splitSelfTest(md: string): { intro: string, questions: string[] }`：按 `/^### \d+/m` 切分；`questions.length === 10`。
-  - `breakSubparts(md: string): string`：给 `> ` 开头、以 `(a)`/`(b)`/`(i)`/`(1)` 起头的小问行前补 Markdown 硬换行（同 DiscreteMaths `breakSubparts`）。
+  - `breakSubparts(md: string): string`：给 `> ` 开头、以 `(a)`/`(b)`/`(i)`/`(1)` 起头的小问行前补 Markdown 硬换行（同参考站的 `breakSubparts`）。
 - `App.jsx` 行为：
   - Hash 路由：`#/` 总览，`#/<id>` 卡片；未知 hash 回总览。
   - 进度：`readJson(localStorage, STORAGE_KEY, {})`，`writeJson` 保存；已完成卡在侧栏显示 ✓，顶栏进度条与 `已完成/23`；总览 CTA 指向第一张未完成卡（全完成时“再练一次”指向第一张），显示剩余分钟（`minutesOf(remaining)`）。
@@ -182,7 +182,7 @@ Expected: FAIL。
 
 - [ ] **Step 3: 实现 App 与样式**
 
-按 Interfaces 实现 `storage.js`、`content.js`、`App.jsx`（可参考 DiscreteMaths `Final/src/App.jsx` 的结构与类名），补 `.final-goal`/`.final-exam-facts`/`.code-block` 响应式样式。移动端 (<900px) 侧栏固定覆盖、顶部 `目录` 按钮；打印隐藏顶栏/侧栏/底栏。
+按 Interfaces 实现 `storage.js`、`content.js`、`App.jsx`（可参考参考站 Final 应用的结构与类名），补 `.final-goal`/`.final-exam-facts`/`.code-block` 响应式样式。移动端 (<900px) 侧栏固定覆盖、顶部 `目录` 按钮；打印隐藏顶栏/侧栏/底栏。
 
 - [ ] **Step 4: 运行测试与构建**
 

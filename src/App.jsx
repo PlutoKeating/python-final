@@ -3,8 +3,8 @@ import Markdown from './components/Markdown.jsx';
 import Term from './components/Term.jsx';
 import { MODULES, ALL_CARDS, minutesOf, STORAGE_KEY } from './manifest.js';
 import { glossary, glossaryFor } from './glossary.js';
-import { readJson, writeJson } from './storage.js';
-import { labelExamples, breakSubparts, splitSelfTest } from './content.js';
+import { getStorage, readJson, writeJson } from './storage.js';
+import { labelExamples, breakSubparts, splitSelfTest, validGrades } from './content.js';
 
 function withTerms(text, dictionary = glossary) {
   return text.split(dictionary.words).map((part, i) =>
@@ -30,9 +30,11 @@ const sourceOf = (id) => {
 };
 
 function loadDone() {
-  const value = readJson(window.localStorage, STORAGE_KEY, {});
+  const value = readJson(getStorage(window, 'localStorage'), STORAGE_KEY, {});
   return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
 }
+
+const countDone = (done) => ALL_CARDS.filter((c) => done[c.id]).length;
 
 function useHashRoute() {
   const read = () => window.location.hash.replace(/^#\/?/, '');
@@ -174,12 +176,11 @@ const GRADES = ['没读懂', '读懂题意', '写出第一步', '得到结果', 
 function SelfTest({ source }) {
   const { intro, questions } = splitSelfTest(source);
   const key = STORAGE_KEY + '.quiz';
-  const [grades, setGrades] = useState(() => {
-    const value = readJson(window.sessionStorage, key, {});
-    return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
-  });
+  const [grades, setGrades] = useState(() =>
+    validGrades(readJson(getStorage(window, 'sessionStorage'), key, {}), questions.length),
+  );
   function save(next) {
-    writeJson(window.sessionStorage, key, next);
+    writeJson(getStorage(window, 'sessionStorage'), key, next);
     setGrades(next);
   }
   const marks = Object.values(grades);
@@ -234,7 +235,7 @@ function CardView({ card, done, toggleDone }) {
 
   return (
     <>
-      <TopBar doneCount={Object.keys(done).length} onMenu={() => setMenuOpen((v) => !v)} />
+      <TopBar doneCount={countDone(done)} onMenu={() => setMenuOpen((v) => !v)} />
       <div className="final-shell">
         <nav className={'final-side' + (menuOpen ? ' open' : '')} aria-label="考点目录">
           {MODULES.map((m) => (
@@ -305,7 +306,7 @@ export default function App() {
       const nextDone = { ...cur };
       if (nextDone[id]) delete nextDone[id];
       else nextDone[id] = true;
-      writeJson(window.localStorage, STORAGE_KEY, nextDone);
+      writeJson(getStorage(window, 'localStorage'), STORAGE_KEY, nextDone);
       return nextDone;
     });
   }, []);
@@ -317,7 +318,7 @@ export default function App() {
   if (card) return <CardView card={card} done={done} toggleDone={toggleDone} />;
   return (
     <>
-      <TopBar doneCount={Object.keys(done).length} />
+      <TopBar doneCount={countDone(done)} />
       <Overview done={done} />
     </>
   );

@@ -15,3 +15,14 @@ export function splitSelfTest(md) {
   const [intro, ...questions] = md.split(/(?=^### \d+)/m);
   return { intro, questions };
 }
+
+// 只保留 0…count-1 题号且取值在 0…4 的自评，忽略存储里的陌生键。
+export function validGrades(value, count) {
+  const clean = {};
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return clean;
+  for (let i = 0; i < count; i += 1) {
+    const grade = value[i];
+    if (Number.isInteger(grade) && grade >= 0 && grade <= 4) clean[i] = grade;
+  }
+  return clean;
+}

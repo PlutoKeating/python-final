@@ -1,3 +1,12 @@
+// 浏览器禁用站点数据时，访问 window.localStorage 本身就可能抛 SecurityError。
+export function getStorage(win, name) {
+  try {
+    return win?.[name] ?? null;
+  } catch {
+    return null;
+  }
+}
+
 export function readJson(storage, key, fallback) {
   if (!storage) return fallback;
   try {

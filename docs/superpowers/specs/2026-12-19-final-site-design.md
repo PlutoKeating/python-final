@@ -64,7 +64,7 @@
 
 合计：考点卡 100 分钟，自测 20 分钟，留 60 分钟休息与考前准备。
 
-## 4. 卡片版式（沿用 DiscreteMaths /Final 的教学节奏）
+## 4. 卡片版式（沿用参考站 /Final 的教学节奏）
 
 每张卡（`cards/<id>.md`）：
 
@@ -82,7 +82,7 @@
 
 ## 5. 自测与自评
 
-`k1` 沿用 DiscreteMaths 的结构：
+`k1` 沿用参考站的结构：
 
 - 题干先给 2 分钟读题提示、10 道题限时 14 分钟纸笔作答、4 分钟核对答案；答案折叠，并附回看卡片的链接。
 - 每题下方五档自评：没读懂 / 读懂题意 / 写出第一步 / 得到结果 / 有把握全对。按独立做到的最高一步选。
@@ -91,7 +91,7 @@
 
 ## 6. 站点形态与技术栈
 
-参考 `DiscreteMaths/Final` 的站点形态，做成自包含的 Vite 单页应用，放在 `python/site/`，由 Cloudflare Workers 静态资源托管。
+参考离散数学期末冲刺站的站点形态，做成自包含的 Vite 单页应用，放在 `python/site/`，由 Cloudflare Workers 静态资源托管。
 
 - 技术栈：Vite 6 + React 18 + Tailwind CSS v4（只作 preflight 和构建入口，样式主体是 CSS 变量）+ react-markdown + remark-gfm + rehype-raw；无后端、无外部请求、数据全部在仓库内。
 - 设计系统：复用 Causally 设计令牌（暖白底 `#f5f4ef`、单一深色操作色、alert 只给文字、浅色模式），字体随站打包（Atkinson Hyperlegible Next、Host Grotesk、Geist、Noto Sans SC 分片，均为 OFL）。

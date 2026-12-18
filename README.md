@@ -82,10 +82,10 @@ npm run preview   # 预览生产构建
 - 卡片结构：一句话、先懂概念、换个问法、主练/加练来源、英文题干、折叠标准答案、自查、合法回看链接、禁用短语；
 - 完整性：23 个卡文件与 manifest 一一对应；`k1` 十题与 `e1` 18 题的结构；
 - 渲染：全部 23 张卡经 Vite SSR + `Markdown.jsx` 渲染无残留字面标记；`==`、术语不破坏代码；
-- 代码：全部 ` ```python ` 围栏通过 `python3 ast.parse`；`tests/snippets/*.json` 共 135 条片段用 `python3 -I` 执行并逐字比对 stdout（含空格与换行）；
-- 交互：`tests/markdown.test.mjs` 与 `tests/storage.test.mjs` 覆盖术语弹出组件输入、坏存储降级。
+- 代码：全部 ` ```python ` 围栏通过 `python3 ast.parse`；`tests/snippets/*.json` 共 137 条片段用 `python3 -I` 执行并逐字比对 stdout（含空格与换行）；
+- 存储：`tests/storage.test.mjs` 覆盖 storage getter 抛错、读写方法抛错与坏 JSON 降级；`tests/content.test.mjs` 覆盖陌生自评键过滤。术语弹出、键盘关闭与移动端底部气泡由浏览器验收检查（`tests/markdown.test.mjs` 覆盖术语自动标注与 SSR 渲染）。
 
-浏览器验收（桌面 1440×900 与手机 390×844）记录见任务交付说明：总览目标卡、模块信号、卡片阅读、术语弹出与 Esc 关闭、折叠答案、代码块横向滚动、完成进度与刷新续读、自测评分与清空/保留。
+浏览器验收（桌面 1440×900 与手机 390×844）记录见任务交付说明：总览目标卡、模块信号、卡片阅读、术语弹出与 Esc 关闭、折叠答案、代码块横向滚动、完成进度与刷新续读、自测评分与清空/保留。另用 headless Edge 验证：把 `localStorage`/`sessionStorage` 的 getter 改为抛 `SecurityError` 时站点仍正常渲染；打印为 PDF 时折叠答案随打印展开。
 
 ## 部署（Cloudflare Workers）
 

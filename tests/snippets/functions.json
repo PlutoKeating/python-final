@@ -1,21 +1,5 @@
 [
   {
-    "id": "f1-ex1",
-    "code": "def show(x):\n    print(x)\n    return x * 2\n\nprint(show(5))\n",
-    "stdout": "5\n10\n"
-  },
-  {
-    "id": "f1-return-none",
-    "code": "def f():\n    pass\nprint(f())\n",
-    "stdout": "None\n"
-  },
-  {
-    "id": "f1-ex3",
-    "code": "def OddNum(n):\n    odd_numbers = []\n    for number in range(1, n + 1, 2):\n        odd_numbers.append(number)\n    return odd_numbers\n\nn = int(input())\nprint(OddNum(n))\n",
-    "stdout": "[1, 3, 5, 7]\n",
-    "stdin": "7\n"
-  },
-  {
     "id": "f1-add-tostr",
     "code": "def add(a, b):\n    return a + b\nprint(add(2, 3) * 2)\n",
     "stdout": "10\n"
@@ -26,9 +10,36 @@
     "stdout": "odd\n"
   },
   {
+    "id": "f1-ex1",
+    "code": "def show(x):\n    print(x)\n    return x * 2\n\nprint(show(5))\n",
+    "stdout": "5\n10\n"
+  },
+  {
+    "id": "f1-ex3",
+    "code": "def OddNum(n):\n    odd_numbers = []\n    for number in range(1, n + 1, 2):\n        odd_numbers.append(number)\n    return odd_numbers\n\nn = int(input())\nprint(OddNum(n))\n",
+    "stdout": "[1, 3, 5, 7]\n",
+    "stdin": "7\n"
+  },
+  {
+    "id": "f1-ex3-full",
+    "code": "def OddNum(n):\n    odd_numbers = []\n    for number in range(1, n + 1, 2):\n        odd_numbers.append(number)\n    return odd_numbers\n\n\nn = int(input())\nprint(OddNum(n))\n",
+    "stdin": "7\n",
+    "stdout": "[1, 3, 5, 7]\n"
+  },
+  {
+    "id": "f1-return-none",
+    "code": "def f():\n    pass\nprint(f())\n",
+    "stdout": "None\n"
+  },
+  {
     "id": "f1-return-tuple",
     "code": "def stats():\n    return 1, 2\nx, y = stats()\nprint(x, y)\n",
     "stdout": "1 2\n"
+  },
+  {
+    "id": "f2-default",
+    "code": "def area(w, h=2):\n    return w * h\nprint(area(3), area(3, 4))\n",
+    "stdout": "6 12\n"
   },
   {
     "id": "f2-ex1",
@@ -46,11 +57,6 @@
     "stdout": "2 1\n"
   },
   {
-    "id": "f2-default",
-    "code": "def area(w, h=2):\n    return w * h\nprint(area(3), area(3, 4))\n",
-    "stdout": "6 12\n"
-  },
-  {
     "id": "f3-ex1",
     "code": "def multiply_by(n):\n    return lambda x: x * n\n\ndouble = multiply_by(2)\ntriple = multiply_by(3)\nprint(double(10))\nprint(triple(10))\n",
     "stdout": "20\n30\n"
@@ -66,11 +72,6 @@
     "stdout": "5\n10\n"
   },
   {
-    "id": "f3-total",
-    "code": "def total(n):\n    if n == 0:\n        return 0\n    return n + total(n - 1)\nprint(total(5))\nprint(total(4))\n",
-    "stdout": "15\n10\n"
-  },
-  {
     "id": "f3-global",
     "code": "x = 5\ndef change():\n    global x\n    x = 9\nchange()\nprint(x)\n",
     "stdout": "9\n"
@@ -84,6 +85,11 @@
     "id": "f3-read-global",
     "code": "x = 10\ndef f():\n    print(x)\nf()\n",
     "stdout": "10\n"
+  },
+  {
+    "id": "f3-total",
+    "code": "def total(n):\n    if n == 0:\n        return 0\n    return n + total(n - 1)\nprint(total(5))\nprint(total(4))\n",
+    "stdout": "15\n10\n"
   },
   {
     "id": "f4-ex1",

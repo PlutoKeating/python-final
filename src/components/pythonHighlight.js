@@ -72,7 +72,7 @@ export function tokenizePython(code) {
     }
 
     const num = NUMBER.exec(rest);
-    if (num && !/[A-Za-z_]/.test(rest[1] || '')) {
+    if (num) {
       push('num', num[0]);
       pendingDef = false;
       i += num[0].length;

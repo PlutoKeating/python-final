@@ -528,6 +528,7 @@ button { cursor: pointer; }
   .final-top, .final-side, .final-foot { display: none; }
   .final-shell { display: block; }
   .final-article .md details > * { display: block; }
+  .final-article .md details::details-content { content-visibility: visible !important; display: block !important; }
 }
 
 .study-link { position: relative; isolation: isolate; }

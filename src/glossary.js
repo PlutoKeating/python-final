@@ -28,7 +28,11 @@ function makeGlossary(groups, overrides = []) {
 export const glossary = makeGlossary([terms]);
 
 const overrides = {
-  // 现阶段各卡共用同一份词表；保留按卡覆写的入口给同名词义变化。
+  // d3 讲集合与字典：pop/remove 先按容器语境解释，再补列表用法。
+  d3: makeGlossary([terms], [
+    ['pop', '删除键值', "dict.pop(key) 删除键 key 并返回对应的值；list.pop(i) 删除并返回下标 i 的元素。"],
+    ['remove', '删除集合元素', 'set.remove(x) 删除集合中的元素 x，不存在会报错；list.remove(x) 删除第一个等于 x 的元素。'],
+  ]),
 };
 
 export function glossaryFor(id) {

@@ -1,5 +1,20 @@
 [
   {
+    "id": "a2-bitops",
+    "code": "print(5 & 3, 5 | 3)\n",
+    "stdout": "1 7\n"
+  },
+  {
+    "id": "a2-div",
+    "code": "print(10 / 4)\nprint(10 / 2)\n",
+    "stdout": "2.5\n5.0\n"
+  },
+  {
+    "id": "a2-eval",
+    "code": "print(eval(\"5+3*2\"))\n",
+    "stdout": "11\n"
+  },
+  {
     "id": "a2-ex1",
     "code": "a = 12\nb = ~a\nc = -12\nd = ~c\nprint(d, \",\", b)\n",
     "stdout": "11 , -13\n"
@@ -15,34 +30,9 @@
     "stdout": "1\n7\n"
   },
   {
-    "id": "a2-precedence",
-    "code": "print(2 + 3 * 4 ** 2)\n",
-    "stdout": "50\n"
-  },
-  {
-    "id": "a2-power-assoc",
-    "code": "print(2 ** 3 ** 2)\n",
-    "stdout": "512\n"
-  },
-  {
-    "id": "a2-div",
-    "code": "print(10 / 4)\nprint(10 / 2)\n",
-    "stdout": "2.5\n5.0\n"
-  },
-  {
     "id": "a2-floor-negative",
     "code": "print(-7 // 2, -7 % 2)\nprint(-7 // 3)\n",
     "stdout": "-4 1\n-3\n"
-  },
-  {
-    "id": "a2-shortcircuit",
-    "code": "print(2 > 1 or 1 / 0)\nprint(False and 1 / 0)\n",
-    "stdout": "True\nFalse\n"
-  },
-  {
-    "id": "a2-bitops",
-    "code": "print(5 & 3, 5 | 3)\n",
-    "stdout": "1 7\n"
   },
   {
     "id": "a2-logicoperands",
@@ -50,9 +40,19 @@
     "stdout": "3\n5\n"
   },
   {
-    "id": "a2-eval",
-    "code": "print(eval(\"5+3*2\"))\n",
-    "stdout": "11\n"
+    "id": "a2-power-assoc",
+    "code": "print(2 ** 3 ** 2)\n",
+    "stdout": "512\n"
+  },
+  {
+    "id": "a2-precedence",
+    "code": "print(2 + 3 * 4 ** 2)\n",
+    "stdout": "50\n"
+  },
+  {
+    "id": "a2-shortcircuit",
+    "code": "print(2 > 1 or 1 / 0)\nprint(False and 1 / 0)\n",
+    "stdout": "True\nFalse\n"
   },
   {
     "id": "a2-strconcat",
@@ -60,14 +60,19 @@
     "stdout": "35\nababab\n"
   },
   {
+    "id": "a3-convert",
+    "code": "print(int(\"12\") + 3)\nprint(float(\"1.5\") * 2)\nprint(str(25) + \"kg\")\n",
+    "stdout": "15\n3.0\n25kg\n"
+  },
+  {
     "id": "a3-ex1",
     "code": "x = 17\ny = 42\nx, y = y, x\nprint(x, y)\n",
     "stdout": "42 17\n"
   },
   {
-    "id": "a3-types",
-    "code": "print(type(3.0))\nprint(type(\"3\"))\nprint(type(True))\nprint(type(8 / 2), type(8 // 2))\n",
-    "stdout": "<class 'float'>\n<class 'str'>\n<class 'bool'>\n<class 'float'> <class 'int'>\n"
+    "id": "a3-multassign",
+    "code": "m = n = 6\nn = 9\nprint(m)\n",
+    "stdout": "6\n"
   },
   {
     "id": "a3-true-plus",
@@ -75,14 +80,20 @@
     "stdout": "2\n<class 'int'>\n"
   },
   {
-    "id": "a3-convert",
-    "code": "print(int(\"12\") + 3)\nprint(float(\"1.5\") * 2)\nprint(str(25) + \"kg\")\n",
-    "stdout": "15\n3.0\n25kg\n"
+    "id": "a3-types",
+    "code": "print(type(3.0))\nprint(type(\"3\"))\nprint(type(True))\nprint(type(8 / 2), type(8 // 2))\n",
+    "stdout": "<class 'float'>\n<class 'str'>\n<class 'bool'>\n<class 'float'> <class 'int'>\n"
   },
   {
-    "id": "a3-multassign",
-    "code": "m = n = 6\nn = 9\nprint(m)\n",
-    "stdout": "6\n"
+    "id": "a4-div-float",
+    "code": "even_total = 930\nprint(even_total / 30)\n",
+    "stdout": "31.0\n"
+  },
+  {
+    "id": "a4-ex1-full",
+    "code": "name = input()\nstudent_id = input()\nyear = int(input())\nmonth = int(input())\nlength = int(input())\nprint(f\"name: {name}\")\nprint(f\"student ID: {student_id}\")\nprint(f\"Date of issue: {month:02d}.{year:04d}\")\nprint(f\"Length of program: {length} Years\")\n",
+    "stdin": "Zhang san\n202312345678\n2023\n9\n4\n",
+    "stdout": "name: Zhang san\nstudent ID: 202312345678\nDate of issue: 09.2023\nLength of program: 4 Years\n"
   },
   {
     "id": "a4-ex2",
@@ -98,10 +109,5 @@
     "id": "a4-sep",
     "code": "print(\"a\", \"b\", sep=\"\")\n",
     "stdout": "ab\n"
-  },
-  {
-    "id": "a4-div-float",
-    "code": "even_total = 930\nprint(even_total / 30)\n",
-    "stdout": "31.0\n"
   }
 ]

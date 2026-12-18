@@ -21,6 +21,7 @@ test('preprocess leaves code intact while highlighting ==mark== in prose', () =>
   assert.ok(out.includes('`if x == 1 and y == 2:`'));
   assert.ok(out.includes('```python\nif x == 1 and y == 2:\n    print("== ok ==")\n```'));
   assert.ok(out.includes('<strong class="kw">重点</strong>'));
+  assert.equal(preprocess('In prose a == b == c stays intact.', []), 'In prose a == b == c stays intact.');
 });
 
 test('autolink matches whole terms longest-first and skips code and HTML attributes', () => {
@@ -78,6 +79,12 @@ test('tokenizePython preserves the exact source and classifies keywords, functio
 
   const fstr = tokenizePython('print(f"{x:.2f}")');
   assert.ok(fstr.some((t) => t.type === 'str' && t.text === 'f"{x:.2f}"'));
+
+  const nums = tokenizePython('print(0xFF, 0b101, 1e5, 2.5e-3)');
+  assert.equal(nums.map((t) => t.text).join(''), 'print(0xFF, 0b101, 1e5, 2.5e-3)');
+  for (const literal of ['0xFF', '0b101', '1e5', '2.5e-3']) {
+    assert.ok(nums.some((t) => t.type === 'num' && t.text === literal), literal);
+  }
 });
 
 test('glossary exposes lookup, sorted patterns and a split regex', () => {
@@ -87,6 +94,9 @@ test('glossary exposes lookup, sorted patterns and a split regex', () => {
   const lens = glossary.patterns.map((p) => p.length);
   assert.deepEqual(lens, [...lens].sort((a, b) => b - a));
   assert.ok(glossaryFor('d2').lookup('tuple'));
+  assert.match(glossaryFor('d3').lookup('pop').def, /dict\.pop/);
+  assert.match(glossaryFor('d3').lookup('remove').def, /set\.remove/);
+  assert.match(glossaryFor('d2').lookup('pop').def, /list\.pop/);
   const parts = 'A keyword argument and a list'.split(glossary.words);
   assert.ok(parts.includes('keyword argument'));
   assert.ok(parts.includes('list'));

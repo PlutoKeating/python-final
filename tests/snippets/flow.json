@@ -1,0 +1,110 @@
+[
+  {
+    "id": "c1-ex1",
+    "code": "number = 21\nif number % 2 != 0:\n    result = 'Even'\nelse:\n    result = 'Odd'\nprint(result)\n",
+    "stdout": "Even\n"
+  },
+  {
+    "id": "c1-ex2",
+    "code": "temperature = int(input())\nif temperature < 0:\n    print(\"Freezing\")\nelif temperature <= 15:\n    print(\"Cold\")\nelif temperature <= 25:\n    print(\"Warm\")\nelse:\n    print(\"Hot\")\n",
+    "stdout": "Cold\n",
+    "stdin": "10\n"
+  },
+  {
+    "id": "c1-truth",
+    "code": "print(bool(0), bool(\"\"), bool(\"0\"), bool([]), bool([1]))\n",
+    "stdout": "False False True False True\n"
+  },
+  {
+    "id": "c1-elif",
+    "code": "n = 7\nif n > 10:\n    print(\"big\")\nelif n > 5:\n    print(\"medium\")\nelse:\n    print(\"small\")\n",
+    "stdout": "medium\n"
+  },
+  {
+    "id": "c1-nested",
+    "code": "a = 4\nif a > 0:\n    if a % 2 == 0:\n        print(\"positive even\")\n",
+    "stdout": "positive even\n"
+  },
+  {
+    "id": "c1-and",
+    "code": "x = 3\nif x > 2 and x < 5:\n    print(\"in\")\n",
+    "stdout": "in\n"
+  },
+  {
+    "id": "c1-strzero",
+    "code": "x = \"5\"\nif x == 5:\n    print(\"same\")\nelse:\n    print(\"different\")\n",
+    "stdout": "different\n"
+  },
+  {
+    "id": "c2-ex1",
+    "code": "odd_total = even_total = 0\nfor i in range(61):\n    if i % 2:\n        odd_total += i\n    else:\n        even_total += i\nprint(even_total / 30)\n",
+    "stdout": "31.0\n"
+  },
+  {
+    "id": "c2-ex2",
+    "code": "n = int(input())\ncubes = []\nfor number in range(1, n + 1):\n    cubes.append(number ** 3)\nprint(cubes)\nprint(sum(cubes))\n",
+    "stdout": "[1, 8, 27, 64, 125]\n225\n",
+    "stdin": "5\n"
+  },
+  {
+    "id": "c2-ex3",
+    "code": "total = 0\nfor i in range(1, 11):\n    total += i\nprint(total)\n",
+    "stdout": "55\n"
+  },
+  {
+    "id": "c2-range",
+    "code": "for i in range(5):\n    print(i, end=\" \")\nprint()\nfor i in range(1, 5):\n    print(i, end=\" \")\nprint()\nfor i in range(2, 10, 3):\n    print(i, end=\" \")\nprint()\nprint(range(5))\n",
+    "stdout": "0 1 2 3 4 \n1 2 3 4 \n2 5 8 \nrange(0, 5)\n"
+  },
+  {
+    "id": "c2-while",
+    "code": "n = 3\nwhile n > 0:\n    print(n, end=\" \")\n    n -= 1\nprint()\n",
+    "stdout": "3 2 1 \n"
+  },
+  {
+    "id": "c2-nested",
+    "code": "for i in range(2):\n    for j in range(2):\n        print(i, j, end=\"; \")\nprint()\n",
+    "stdout": "0 0; 0 1; 1 0; 1 1; \n"
+  },
+  {
+    "id": "c2-phone",
+    "code": "def solutions(digits):\n    if not digits:\n        return []\n    phone_map = {\n        '2': 'abc', '3': 'def', '4': 'ghi', '5': 'jkl',\n        '6': 'mno', '7': 'pqrs', '8': 'tuv', '9': 'wxyz'\n    }\n    result = ['']\n    for digit in digits:\n        temp = []\n        for combination in result:\n            for letter in phone_map[digit]:\n                temp.append(combination + letter)\n        result = temp\n    return result\n\nprint(solutions('46'))\n",
+    "stdout": "['gm', 'gn', 'go', 'hm', 'hn', 'ho', 'im', 'in', 'io']\n"
+  },
+  {
+    "id": "c3-ex1",
+    "code": "count = 0\noutput_list = []\nwhile count < 10:\n    count += 1\n    if count % 3 == 0:\n        continue\n    output_list.append(count)\n    if count == 7:\n        break\nprint(output_list)\n",
+    "stdout": "[1, 2, 4, 5, 7]\n"
+  },
+  {
+    "id": "c3-nested-break",
+    "code": "for i in range(3):\n    for j in range(2):\n        if j == 1:\n            break\n        print(i, j, end=\"; \")\nprint()\n",
+    "stdout": "0 0; 1 0; 2 0; \n"
+  },
+  {
+    "id": "c3-continue",
+    "code": "for i in range(1, 6):\n    if i == 3:\n        continue\n    print(i, end=\" \")\nprint()\n",
+    "stdout": "1 2 4 5 \n"
+  },
+  {
+    "id": "c3-break",
+    "code": "for i in range(1, 6):\n    if i == 3:\n        break\n    print(i, end=\" \")\nprint()\n",
+    "stdout": "1 2 \n"
+  },
+  {
+    "id": "c3-pass",
+    "code": "x = 3\nif x > 5:\n    pass\nelse:\n    print(\"ok\")\n",
+    "stdout": "ok\n"
+  },
+  {
+    "id": "c3-login",
+    "code": "username = 'studentLab'\npassword = '583142'\nlimit = 4\nfailures = 0\nentered_username = input()\nwhile failures < limit:\n    entered_password = input()\n    if entered_username == username and entered_password == password:\n        print('Welcome,', entered_username)\n        break\n    else:\n        failures += 1\n        if failures == limit:\n            print('Account locked.')\n        else:\n            print('Invalid. Try again.')\n",
+    "stdout": "Invalid. Try again.\nWelcome, studentLab\n",
+    "stdin": "studentLab\nwrong\n583142\n"
+  },
+  {
+    "id": "c4-print",
+    "code": "print(2 + 3)\n",
+    "stdout": "5\n"
+  }
+]

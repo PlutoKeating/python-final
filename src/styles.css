@@ -1,0 +1,114 @@
+@import "tailwindcss";
+@import "./fonts/fonts.css";
+@import "./fonts/noto-sans-sc.css";
+
+/* ============================================================
+   Causally design system
+   暖白底、近黑字、一个深色操作色、一个只用于文字的 alert 色。
+   带彩度的颜色只做插图填充。字体随仓库打包，不依赖外部 CDN。
+   系统只有浅色模式。
+   ============================================================ */
+:root {
+  /* Surfaces */
+  --bg: rgb(245, 244, 239);
+  --surface: rgb(255, 253, 250);
+  --card-beige: rgb(250, 248, 245);
+  /* Text */
+  --text: rgb(43, 43, 43);
+  --text-2: rgb(61, 61, 61);
+  --gray: rgb(94, 94, 94);
+  /* Action */
+  --cta: rgb(55, 55, 55);
+  --btn-text: rgb(255, 253, 250);
+  /* Alert：只给需要人处理的文字上色，不做填充 */
+  --alert: rgb(158, 74, 36);
+  /* Lines */
+  --border: rgba(0, 0, 0, 0.15);
+  --surface-border: rgba(244, 243, 240, 0.4);
+  --line: rgba(0, 0, 0, 0.1);
+  /* Accents：只做插图与图示的平涂填充 */
+  --pastel-blue: rgb(211, 227, 240);
+  --pastel-purple: rgb(240, 231, 243);
+  --card-peachy: rgb(253, 217, 203);
+  --bg-yellow: rgb(243, 225, 166);
+  /* 图示线条色：与 accent 同色相、压暗到能当线条与标注 */
+  --ink-blue: rgb(47, 93, 133);
+  --ink-yellow: rgb(128, 98, 16);
+  /* Type */
+  --font-display: "Atkinson Hyperlegible Next", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+  --font-head: "Host Grotesk", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Geist", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Radius */
+  --radius-note: 14px;
+  --radius-card: 20px;
+  --radius-panel: 24px;
+  --radius-pill: 999px;
+  --shadow-card: 0 8px 20px -16px rgba(43, 43, 43, 0.5);
+  /* Motion */
+  --dur-hover: 0.18s;
+
+  /* 站内沿用的角色名 */
+  --bg2: var(--card-beige);
+  --paper: var(--surface);
+  --card: var(--surface);
+  --card2: var(--card-beige);
+  --soft: var(--card-beige);
+  --fg: var(--text);
+  --muted: var(--gray);
+  --accent: var(--cta);
+  --accent2: var(--text);
+  --accent-soft: rgba(0, 0, 0, 0.05);
+  --on-accent: var(--btn-text);
+  --kw: var(--alert);
+  --warm: var(--alert);
+  --bad: var(--alert);
+  --ok: var(--ink-blue);
+  --warn: var(--ink-yellow);
+  --font-reading: var(--font-body);
+  --header-h: 64px;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-reading);
+  font-weight: 400;
+  line-height: 1.75;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+strong, b, th, h1, h2, h3, h4, h5, h6 { font-weight: 500; }
+svg text { letter-spacing: 0; }
+
+a {
+  color: var(--fg);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--border);
+}
+a:hover { opacity: 0.85; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.mono, .d-mono { font-family: var(--font-mono); }
+.head, .d-text { font-family: var(--font-display); font-weight: 500; }
+.d-body { font-family: var(--font-reading); }
+.kw { color: var(--kw); font-weight: 500; }
+
+.eyebrow {
+  display: block;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 0.9rem;
+}

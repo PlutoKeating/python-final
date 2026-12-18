@@ -1,0 +1,30 @@
+/* ============================================================
+   Causally brand fonts
+   ------------------------------------------------------------
+   All three are SIL Open Font License, so they are safe to
+   bundle and redistribute. Each file is a variable font: one
+   file covers the whole 400-500 range the system uses, which
+   is why there is no separate 500 weight here.
+   ============================================================ */
+
+@font-face{
+  font-family:'Atkinson Hyperlegible Next';
+  font-style:normal;
+  font-weight:400 500;
+  font-display:swap;
+  src:url('./AtkinsonHyperlegibleNext.woff2') format('woff2');
+}
+@font-face{
+  font-family:'Host Grotesk';
+  font-style:normal;
+  font-weight:400 500;
+  font-display:swap;
+  src:url('./HostGrotesk.woff2') format('woff2');
+}
+@font-face{
+  font-family:'Geist';
+  font-style:normal;
+  font-weight:400 500;
+  font-display:swap;
+  src:url('./Geist.woff2') format('woff2');
+}
